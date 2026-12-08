@@ -28,17 +28,17 @@
     }
 
     :root {
-      --bg-base: #071419;
-      --gold-light: #d9faff;
-      --gold-mid: #26c9e2;
-      --gold-deep: #078da5;
-      --gold-glow: rgba(38, 201, 226, 0.2);
-      --glass-surface: linear-gradient(155deg, rgba(18, 42, 49, 0.98) 0%, rgba(10, 27, 33, 0.98) 100%);
-      --glass-border: rgba(38, 201, 226, 0.22);
-      --glass-border-top: rgba(112, 231, 245, 0.48);
-      --text-primary: #f0fbfd;
-      --text-secondary: #c1d7dc;
-      --text-muted: #91aab0;
+      --bg-base: #f3fbfc;
+      --gold-light: #e7faff;
+      --gold-mid: #00a7c7;
+      --gold-deep: #087f99;
+      --gold-glow: rgba(0, 167, 199, 0.2);
+      --glass-surface: linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(239, 250, 252, 0.98) 100%);
+      --glass-border: rgba(0, 151, 181, 0.2);
+      --glass-border-top: rgba(0, 151, 181, 0.46);
+      --text-primary: #17343a;
+      --text-secondary: #4a6369;
+      --text-muted: #71878c;
       --whatsapp-green: #25d366;
     }
 
@@ -73,9 +73,9 @@
       inset: 0;
       z-index: 0;
       background:
-        radial-gradient(circle at 8% 30%, rgba(0, 167, 199, 0.11), transparent 28%),
-        radial-gradient(circle at 92% 70%, rgba(0, 167, 199, 0.08), transparent 30%),
-        #071419;
+        radial-gradient(circle at 8% 30%, rgba(0, 167, 199, 0.07), transparent 28%),
+        radial-gradient(circle at 92% 70%, rgba(0, 167, 199, 0.06), transparent 30%),
+        #f3fbfc;
       pointer-events: none;
     }
 
@@ -96,11 +96,11 @@
       opacity: 0.34;
     }
 
-    /* Dark cyan wash behind the page sections */
+    /* Soft cyan wash behind the page sections */
     .bg-overlay {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, rgba(4, 17, 22, 0.56), rgba(4, 17, 22, 0.72));
+      background: linear-gradient(180deg, rgba(243, 251, 252, 0.48), rgba(243, 251, 252, 0.66));
       z-index: 0;
       pointer-events: none;
     }
@@ -118,7 +118,7 @@
       padding: 0 0 16px;
       min-height: 0;
       overflow: hidden;
-      background: #071419;
+      background: #ffffff;
     }
 
     .hero-container {
@@ -539,7 +539,7 @@
 
     .landing-screen .scroll-indicator {
       margin: 12px 0 10px;
-      color: #b6dce1;
+      color: #47656c;
     }
 
     .landing-screen .scroll-indicator::before,
@@ -561,17 +561,17 @@
     }
 
     .landing-screen .wire-line {
-      background: linear-gradient(90deg, rgba(38, 201, 226, 0.04), rgba(38, 201, 226, 0.38), rgba(38, 201, 226, 0.04));
+      background: linear-gradient(90deg, rgba(0, 158, 188, 0.04), rgba(0, 158, 188, 0.28), rgba(0, 158, 188, 0.04));
     }
 
     .landing-screen .logo-item {
-      border-color: rgba(82, 208, 228, 0.28);
-      background: linear-gradient(155deg, #122b33 0%, #0b1d23 100%);
-      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+      border-color: rgba(0, 146, 174, 0.2);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 5px 16px rgba(31, 78, 88, 0.08);
     }
 
     .landing-screen .logo-name {
-      color: #c1d7dc;
+      color: #486168;
     }
 
     .badge {
@@ -2625,365 +2625,6 @@
 
     .modal-close {
       color: #60777c;
-    }
-
-    .poster-cloud-shadow {
-      fill: #102a32;
-    }
-
-    .poster-cloud-front {
-      fill: #091a20;
-    }
-
-    .poster-bottom {
-      background-color: #091a20;
-      background-image: repeating-linear-gradient(0deg, #091a20 0, #091a20 4px, #0b1e25 5px);
-    }
-
-    .poster-topic-intro {
-      color: #36d2e8;
-    }
-
-    .poster-topic-subtitle {
-      color: #36d2e8;
-    }
-
-    .poster-schedule {
-      border-color: rgba(91, 214, 231, 0.42);
-      background: linear-gradient(145deg, #102831, #0c2027);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
-    }
-
-    .poster-class-name {
-      color: #f0fbfd;
-    }
-
-    .poster-class-time {
-      color: #b7cbd0;
-    }
-
-    .poster-teacher {
-      border-top-color: rgba(91, 214, 231, 0.28);
-    }
-
-    .poster-teacher-photo {
-      border-color: #0c2027;
-      background: #173a45;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.36);
-    }
-
-    .poster-teacher-label {
-      color: #c1d7dc;
-    }
-
-    .poster-contact-link {
-      border-color: rgba(116, 204, 218, 0.22);
-      background: #102831;
-      color: #e7f7f9;
-    }
-
-    .poster-contact-link:hover {
-      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
-    }
-
-    .poster-contact-link--whatsapp {
-      border-color: rgba(37, 211, 102, 0.34);
-      background: #102a24;
-      color: #70e3a1;
-    }
-
-    .poster-action--outline {
-      border-color: rgba(91, 214, 231, 0.36);
-      background: #102831;
-      color: #a7edf5;
-    }
-
-    .poster-action--outline:hover {
-      background: #153843;
-      color: #e4fbff;
-    }
-
-    .page-section .section-eyebrow {
-      border-color: rgba(38, 201, 226, 0.32);
-      background: rgba(38, 201, 226, 0.1);
-      color: #8ceaf5;
-      box-shadow: inset 0 1px 0 rgba(204, 249, 255, 0.08);
-    }
-
-    .page-section .section-title,
-    .page-section .results-subhead-title,
-    .page-section .register-title,
-    .page-section .teacher-name,
-    .page-section .contact-heading {
-      color: #effbfc;
-    }
-
-    .page-section .section-subtitle,
-    .page-section .stat-label,
-    .page-section .register-desc,
-    .page-section .teacher-bio,
-    .page-section .contact-desc {
-      color: #bfd2d6;
-    }
-
-    .page-section .stat-card,
-    .page-section .podium-card,
-    .page-section .rank-one-card,
-    .page-section .rank-row-card,
-    .page-section .institute-card,
-    .page-section .teacher-card,
-    .page-section .contact-card {
-      border-color: rgba(38, 201, 226, 0.22);
-      border-top-color: rgba(112, 231, 245, 0.42);
-      background: linear-gradient(155deg, #122b33 0%, #0b1d23 100%);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-    }
-
-    .page-section .stat-card:hover,
-    .page-section .podium-card:hover,
-    .page-section .rank-one-card:hover,
-    .page-section .rank-row-card:hover,
-    .page-section .institute-card:hover {
-      border-color: rgba(77, 220, 239, 0.54);
-    }
-
-    .stat-number,
-    .rank-one-big-num {
-      background: linear-gradient(180deg, #b8f7ff 0%, #39d1e8 56%, #0798b2 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .page-section .podium-card--district1,
-    .page-section .podium-card--island1 {
-      border-color: rgba(86, 218, 238, 0.35);
-      border-top-color: #49d9ec;
-      background: radial-gradient(circle at top center, rgba(38, 201, 226, 0.17) 0%, #10262d 76%);
-    }
-
-    .page-section .podium-card--island1 .podium-pill,
-    .page-section .podium-card--district1 .podium-pill,
-    .page-section .rank-crown-pill {
-      border-color: #1cc1dc;
-      background: linear-gradient(135deg, #33d3e8, #078da5);
-      color: #052129;
-      box-shadow: 0 5px 16px rgba(0, 176, 205, 0.22);
-    }
-
-    .page-section .podium-avatar-wrap,
-    .page-section .podium-card--island1 .podium-avatar-wrap,
-    .page-section .podium-card--district1 .podium-avatar-wrap,
-    .page-section .rank-one-avatar-wrap {
-      background: linear-gradient(145deg, #b1f5fc 0%, #19bed7 58%, #08758d 100%);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
-    }
-
-    .page-section .podium-rank-title,
-    .page-section .podium-card--island1 .podium-rank-title {
-      background: linear-gradient(180deg, #e1fbff 0%, #44d4e9 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .page-section .podium-card--district1 .podium-rank-title {
-      background: linear-gradient(180deg, #f1fbfc 0%, #a9c5cb 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .page-section .podium-rank-si,
-    .page-section .student-name,
-    .page-section .rank-pillar-num,
-    .page-section .rank-pillar-label,
-    .page-section .institute-name,
-    .page-section .slot-time,
-    .site-copyright {
-      color: #d7e8eb;
-    }
-
-    .page-section .filter-pill {
-      border-color: rgba(89, 207, 223, 0.24);
-      background: #10272e;
-      color: #c4d9dd;
-    }
-
-    .page-section .filter-pill:hover {
-      border-color: rgba(89, 207, 223, 0.56);
-      color: #f0fbfd;
-    }
-
-    .page-section .filter-pill.is-active {
-      border-color: #38cde3;
-      background: linear-gradient(135deg, #33d3e8, #078da5);
-      color: #052129;
-      box-shadow: 0 6px 18px rgba(0, 151, 181, 0.24);
-    }
-
-    .page-section .faculty-tag {
-      border-color: rgba(142, 189, 199, 0.2);
-      background: rgba(177, 229, 237, 0.08);
-      color: #d0e5e9;
-    }
-
-    .page-section .faculty-tag--med {
-      border-color: rgba(95, 190, 229, 0.34);
-      background: rgba(52, 154, 195, 0.14);
-      color: #a9e3f7;
-    }
-
-    .page-section .faculty-tag--eng {
-      border-color: rgba(65, 209, 229, 0.32);
-      background: rgba(38, 201, 226, 0.12);
-      color: #a4eff7;
-    }
-
-    .page-section .rank-pillar {
-      border-right-color: rgba(72, 198, 217, 0.2);
-      background: linear-gradient(180deg, rgba(38, 201, 226, 0.18), rgba(38, 201, 226, 0.06));
-    }
-
-    .page-section .rank-row-card--top3 .rank-pillar {
-      border-right-color: #27c7df;
-      background: linear-gradient(180deg, #31d3e8, #078da5);
-    }
-
-    .page-section .rank-row-card--top3 .rank-pillar-label,
-    .page-section .rank-row-card--top3 .rank-pillar-num {
-      color: #052129;
-    }
-
-    .page-section .rank-row-avatar-wrap .student-avatar-box {
-      border-color: rgba(73, 209, 229, 0.42);
-    }
-
-    .page-section .slot-title {
-      color: #7ce4f0;
-    }
-
-    .page-section .institute-header,
-    .page-section .class-slot.divider-top {
-      border-color: rgba(89, 207, 223, 0.18);
-    }
-
-    .page-section .institute-logo {
-      border-color: rgba(89, 207, 223, 0.24);
-      background: #e9f8fa;
-    }
-
-    .page-section .register-card {
-      border-color: rgba(38, 201, 226, 0.28);
-      border-top-color: #35cde2;
-      background: radial-gradient(circle at top center, rgba(38, 201, 226, 0.15) 0%, #10262d 78%);
-    }
-
-    .page-section .teacher-frame {
-      background: linear-gradient(145deg, #b1f5fc 0%, #19bed7 54%, #08758d 100%);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
-    }
-
-    .page-section .teacher-frame-inner {
-      background: #10272e;
-    }
-
-    .page-section .contact-card {
-      border-top-color: #2bd0e7;
-    }
-
-    .page-section .phone-pill {
-      border-color: rgba(70, 207, 227, 0.3);
-      background: rgba(38, 201, 226, 0.1);
-      color: #a4eff7;
-    }
-
-    .page-section .phone-pill:hover {
-      background: rgba(38, 201, 226, 0.18);
-    }
-
-    .page-section .btn {
-      border-color: rgba(70, 207, 227, 0.28);
-      border-top-color: rgba(112, 231, 245, 0.48);
-      background: linear-gradient(180deg, #16343d 0%, #0d252c 100%);
-      color: #d8f6fa;
-      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.22);
-    }
-
-    .page-section .btn:hover {
-      border-color: rgba(70, 207, 227, 0.62);
-      border-top-color: #6ae3f1;
-      background: linear-gradient(180deg, #1a414c 0%, #10303a 100%);
-      color: #ffffff;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
-    }
-
-    .page-section .btn-gold,
-    .page-section .btn-gold:hover {
-      border-color: #28c9df;
-      border-top-color: #79e7f2;
-      background: linear-gradient(135deg, #32d1e7 0%, #10a9c2 58%, #08758d 100%);
-      color: #041d23;
-    }
-
-    .notification-toggle {
-      border-color: rgba(82, 208, 228, 0.34);
-      background: rgba(10, 31, 38, 0.94);
-      color: #e6f8fa;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
-    }
-
-    .notification-toggle:hover,
-    .notification-toggle[aria-expanded="true"] {
-      border-color: rgba(82, 208, 228, 0.62);
-      background: #12323b;
-    }
-
-    .notification-section {
-      background: rgba(1, 10, 14, 0.76);
-    }
-
-    .notification-dialog,
-    .modal-content {
-      border-color: rgba(73, 202, 222, 0.3);
-      border-top-color: #35cde2;
-      background: linear-gradient(155deg, #15343d, #0a1e24);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
-      color: #e8f7f9;
-    }
-
-    .notification-close {
-      border-color: rgba(130, 212, 224, 0.24);
-      background: #17343c;
-      color: #e8f7f9;
-    }
-
-    .notification-copy,
-    .modal-title {
-      color: #e8f7f9;
-    }
-
-    .telegram-preview-status {
-      border-color: rgba(130, 212, 224, 0.2);
-      background: #0d252c;
-      color: #c1d7dc;
-    }
-
-    .telegram-preview-retry,
-    .sign-in-btn {
-      border-color: rgba(73, 202, 222, 0.28);
-      background: #14343d;
-      color: #a4eff7;
-    }
-
-    .sign-up-btn {
-      background: linear-gradient(135deg, #32d1e7 0%, #10a9c2 58%, #08758d 100%);
-      color: #041d23;
-    }
-
-    .modal-subtitle {
-      color: #b6ced3;
-    }
-
-    .modal-close {
-      color: #b6ced3;
     }
   </style>
 
