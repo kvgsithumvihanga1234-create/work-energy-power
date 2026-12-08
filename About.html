@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Einsphysics</title>
+  <style>
+    /* Custom Font Import */
+    @font-face {
+      font-family: 'TharuDigitalRun';
+      src: url('assets/tharu_digital_run.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    /* Reset and dark theme base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #050505;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 40px 20px;
+    }
+
+    /* Hidden original video source */
+    #source-video {
+      display: none;
+    }
+
+    /* 720p Canvas Display */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.65;
+      pointer-events: none;
+      animation: fadeIn 2s ease-out forwards;
+    }
+
+    /* Dark Overlay for Text Readability */
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(5, 5, 5, 0.4) 0%, rgba(5, 5, 5, 0.9) 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Top Navigation Bar */
+    .nav-header {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out 0.2s forwards;
+    }
+    .nav-brand {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Main Container Card */
+    .about-card {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      width: 100%;
+      background: rgba(15, 15, 15, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 20px;
+      padding: 40px;
+      backdrop-filter: blur(16px);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        0 20px 40px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out 0.4s forwards;
+      margin: auto 0;
+    }
+
+    /* Top Pill Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: #e0e0e0;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+      animation: blinkDot 1.5s infinite ease-in-out;
+    }
+
+    /* Main Title Styled with Tharu Digital Run */
+    .about-title {
+      font-family: 'TharuDigitalRun', sans-serif;
+      font-size: 3.2rem;
+      font-weight: normal;
+      margin-bottom: 24px;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
+    }
+
+    /* Profile Section (Option 1: Float Container) */
+    .profile-section {
+      display: block;
+      margin-bottom: 35px;
+    }
+
+    /* Floated Teacher Image Wrapper */
+    .teacher-img-wrapper {
+      float: left;
+      width: 240px;
+      margin-right: 25px;
+      margin-bottom: 15px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.3),
+        0 10px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .teacher-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Text Formatting with Wrapping */
+    .about-text-container {
+      display: block;
+    }
+
+    .about-text {
+      color: #d0d0d0;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      text-align: justify;
+      margin-bottom: 16px;
+    }
+
+    /* Clear Floats */
+    .profile-section::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    /* Section Divider Horizontal Line */
+    .section-divider {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      margin: 30px 0;
+    }
+
+    /* Section Subheadings */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 20px;
+      letter-spacing: -0.3px;
+    }
+
+    /* Animated Student Slider Window */
+    .student-slider-container {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      margin-bottom: 25px;
+      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    /* Continuous Moving Track */
+    .student-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+      animation: scrollStudents 32s linear infinite;
+    }
+
+    /* Pause scrolling on hover */
+    .student-slider-container:hover .student-track {
+      animation-play-state: paused;
+    }
+
+    /* Student Card */
+    .student-card {
+      width: 240px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .student-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .student-img {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 12px auto;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .student-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .student-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: #b0b0b0;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .student-info div {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .student-info span.label {
+      color: #808080;
+    }
+
+    .student-info span.val {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .rank-highlight {
+      color: #ffd700 !important;
+    }
+
+    /* Action Buttons with Edge Rim & Glow */
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 12px 26px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 10, 10, 0.8) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 10px 25px -5px rgba(255, 255, 255, 0.25),
+        0 4px 12px rgba(0, 0, 0, 0.8);
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      border-top-color: #ffffff;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(20, 20, 20, 0.9) 100%);
+      box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.8),
+        0 12px 30px -2px rgba(255, 255, 255, 0.4),
+        0 4px 15px rgba(0, 0, 0, 0.9);
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      color: #606060;
+      font-size: 0.8rem;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out 0.6s forwards;
+    }
+
+    /* Continuous Seamless Marquee Keyframe */
+    @keyframes scrollStudents {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(calc(-50% - 10px));
+      }
+    }
+
+    /* Mobile Responsive Rule */
+    @media (max-width: 650px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .nav-header {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .nav-brand {
+        font-size: 1rem;
+      }
+
+      .nav-header .btn {
+        margin-top: 0;
+        padding: 9px 14px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+
+      .about-card {
+        padding: 24px 18px;
+        border-radius: 16px;
+      }
+
+      .about-title {
+        font-size: clamp(2rem, 10vw, 2.7rem);
+        margin-bottom: 20px;
+      }
+
+      .about-text {
+        font-size: 0.9rem;
+        line-height: 1.7;
+        text-align: left;
+      }
+
+      .section-title {
+        font-size: 1.15rem;
+      }
+
+      .teacher-img-wrapper {
+        float: none;
+        width: 100%;
+        max-width: 240px;
+        margin: 0 auto 20px auto;
+      }
+
+      .student-slider-container {
+        margin-left: -18px;
+        width: calc(100% + 36px);
+        padding: 0 18px;
+        mask-image: none;
+        -webkit-mask-image: none;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .student-slider-container::-webkit-scrollbar {
+        display: none;
+      }
+
+      .student-track {
+        animation: none;
+        gap: 12px;
+      }
+
+      .student-card {
+        width: min(74vw, 240px);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .nav-header {
+        flex-direction: column;
+      }
+
+      .about-card {
+        padding: 20px 14px;
+      }
+
+      .student-slider-container {
+        margin-left: -14px;
+        width: calc(100% + 28px);
+        padding: 0 14px;
+      }
+    }
+
+    /* Keyframe Animations */
+    @keyframes blinkDot {
+      0%, 100% {
+        opacity: 0.2;
+        box-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
+      }
+      50% {
+        opacity: 1;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 0.65; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/eins-theme.css" />
+  <script src="js/performanceMode.js"></script>
+  <script>
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    document.addEventListener('keydown', event => {
+      if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'i') {
+        event.preventDefault();
+      }
+    }, true);
+  </script>
+</head>
+<body>
+
+  <video id="source-video" loop muted playsinline preload="none">
+    <source src="assets/background.mp4" type="video/mp4" />
+  </video>
+
+  <canvas id="bg-canvas"></canvas>
+  
+  <div class="bg-overlay"></div>
+
+  <!-- Updated Navigation Links to index.html -->
+  <header class="nav-header">
+    <a href="index.html" class="nav-brand">Einsphysics</a>
+    <a href="index.html" class="btn">← Home</a>
+  </header>
+
+  <main class="about-card">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      <span>About Saranga Sir</span>
+    </div>
+
+    <h1 class="about-title">idrx. i¾ kï Tyq''''æ</h1>
+
+    <div class="profile-section">
+      <div class="teacher-img-wrapper">
+        <img src="assets/saranga_sir.jpg" alt="Saranga Sir" class="teacher-img" />
+      </div>
+
+      <div class="about-text-container">
+        <p class="about-text">
+          උසස් පෙළින් පසුව විශ්ව විද්‍යාල අධ්‍යාපනය සාර්ථකව අවසන් කර කැලණිය විශ්ව විද්‍යාලයේ භෞතික විද්‍යා අංශයේ සහකාර කථිකාචාර්යවරයෙකු ලෙස සේවය කර මනා අත්දැකීම් ලද්දෙකි. එලෙස ලද අසමසම අත්දැකීම් සමග පූර්ණ සුදුසුකම් සහිත ගුරුවරයෙක් ලෙස උපකාරක පන්ති ක්ෂේත්‍රයට සාරංග සර්ගේ පැමිණීම මහත් වූ අභිමානයකි.
+        </p>
+        <p class="about-text">
+          සෑම වසරකදීම විශාල දූ දරුවන් පිරිසක් වෛද්‍ය සහ ඉංජිනේරු පීඨ වලට ඇතුළු වන පරිදි දැනුම ලබා දී විශිෂ්ට ප්‍රතිඵල දරුවන්ට ලබාදෙන ගුරුවරයෙකු ලෙස තමන්ගේ ස්ථාවරත්වය තහවුරු කර ඇත. 2013 වසරේ ජීව විද්‍යා අංශයෙන් ලංකාවේ ප්‍රථම ස්ථානය තම පන්තියෙන් නිර්මාණය කළ මෙම පරමාදර්ශී ගුරු භූමිකාව මෙවර (2017) රත්නපුරයේ ගණිත අංශයෙන් හොඳම ප්‍රතිඵලය එනම් දිස්ත්‍රික් ප්‍රථමයා මෙන්ම දිවයිනේ 7 වන ස්ථානය තම පන්තියෙන් නිර්මාණය කළේ තමන්ගේ විශිෂ්ටත්වය තව තවත් තහවුරු කරමිනි.
+        </p>
+        <p class="about-text">
+          භෞතික විද්‍යාව වැනි සංකීර්ණ සිද්ධාන්ත ඇතුළත් විෂයකට මෙලෙස විශිෂ්ට ප්‍රතිඵල ලබා දෙන ගුරුවරයෙකුගේ ඉගැන්වීම් රටාවට අභියෝග කළ හැක්කේ කා හටද? නිසිකලට විෂය නිර්දේශය ආවරණය කිරීම, මුල සිටම ආදර්ශ විභාග පැවැත්වීම තුළින් භෞතික විද්‍යා විෂයට ඔබව දක්ෂයෙකු නොව අතිදක්ෂයෙකු කිරීමේ එකම වැඩ සටහන ඔහු සතුවේ.
+        </p>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <h2 class="section-title">🏆 Top Ranking Results</h2>
+
+    <div class="student-slider-container">
+      <div class="student-track">
+
+        <div class="student-card">
+          <img src="assets/Student1.jpg" alt="ඉසුරිකා උදාරි" class="student-img" />
+          <div class="student-name">ඉසුරිකා උදාරි</div>
+          <div class="student-info">
+            <div><span class="label">Index:</span> <span class="val">2259367</span></div>
+            <div><span class="label">District Rank:</span> <span class="val rank-highlight">01</span></div>
+          </div>
+        </div>
+
+        <div class="student-card">
+          <img src="assets/Student2.jpg" alt="චරූකා නිෂාලා" class="student-img" />
+          <div class="student-name">චරූකා නිෂාලා</div>
+          <div class="student-info">
+            <div><span class="label">Index:</span> <span class="val">5815070</span></div>
+            <div><span class="label">District Rank:</span> <span class="val rank-highlight">02</span></div>
+          </div>
+        </div>
+
+        <div class="student-card">
+          <img src="assets/Student3.jpg" alt="අමායා මහතන්තිල" class="student-img" />
+          <div class="student-name">අමායා මහතන්තිල</div>
+          <div class="student-info">
+            <div><span class="label">Index:</span> <span class="val">8112088</span></div>
+            <div><span class="label">Island Rank:</span> <span class="val rank-highlight">01</span></div>
+          </div>
+        </div>
+
+        <div class="student-card">
+          <img src="assets/Student4.jpg" alt="සජිත් මයන්ථ" class="student-img" />
+          <div class="student-name">සජිත් මයන්ථ</div>
+          <div class="student-info">
+            <div><span class="label">Index:</span> <span class="val">N/A</span></div>
